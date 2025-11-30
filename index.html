@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>書類チェックゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="header">
+            <div id="timer">勤務時間: <span id="time">8:30</span></div>
+            <div id="score">処理件数: <span id="count">0</span>件</div>
+        </div>
+        <div id="game-area">
+            <div id="desk">
+                <div id="document-area">
+                    <div id="document">
+                        <div class="document-header">送致書</div>
+                        <div class="document-body">
+                            <div class="field">
+                                <span class="label">日付:</span>
+                                <span id="date" class="value"></span>
+                            </div>
+                            <div class="field">
+                                <span class="label"></span>
+                                <span id="prosecutor" class="value"></span>
+                                <span class="label">地方検察庁</span>
+                            </div>
+                            <div class="field">
+                                <span class="label"></span>
+                                <span id="police" class="value"></span>
+                                <span class="label">警察署</span>
+                            </div>
+                            <div class="field">
+                                <span class="label">罪名:</span>
+                                <span id="crime" class="value"></span>
+                            </div>
+                            <div class="field">
+                                <span class="label">被疑者氏名:</span>
+                                <span id="name" class="value"></span>
+                            </div>
+                            <div class="field">
+                                <span class="label">年齢:</span>
+                                <span id="age" class="value"></span>
+                                <span class="label">歳</span>
+                            </div>
+                            <div class="field">
+                                <span class="label">住所:</span>
+                                <span id="address" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="button-area">
+                    <button id="accept-btn" class="action-btn accept">受理</button>
+                    <button id="reject-btn" class="action-btn reject">返戻</button>
+                </div>
+            </div>
+        </div>
+        <div id="game-over" class="hidden">
+            <div class="result-panel">
+                <h2>勤務終了</h2>
+                <p>処理件数: <span id="final-count"></span>件</p>
+                <p>正解: <span id="correct-count"></span>件</p>
+                <p>誤判定: <span id="wrong-count"></span>件</p>
+                <button id="restart-btn">もう一度プレイ</button>
+                <div id="wrong-explanations" style="margin-top: 12px; text-align: left;">
+                    <h3 style="margin: 8px 0;">誤判定の内訳</h3>
+                    <ul id="wrong-list" style="max-height: 25vh; overflow:auto; padding-left:18px;"></ul>
+                </div>
+            </div>
+        </div>
+        <div id="start-screen">
+            <div class="start-panel">
+                <h1>書類チェックゲーム</h1>
+                <p>制限時間内にできるだけ多くの書類を正確に処理しましょう！</p>
+                <h3>チェック項目:</h3>
+                <ul>
+                    <li>日付: 現在の年号と年が正しいか</li>
+                    <li>検察庁: 「高松」地方検察庁であるか</li>
+                    <li>罪名: 正式な罪名が記載されているか</li>
+                    <li>年齢: 20～100歳の範囲内か</li>
+                </ul>
+                <button id="start-btn">ゲーム開始</button>
+            </div>
+        </div>
+    </div>
+    <script src="checkRules.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

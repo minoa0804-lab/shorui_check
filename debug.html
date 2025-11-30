@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>デバッグテスト</h1>
+    <div id="console"></div>
+    
+    <!-- デバッグ専用ページ：ゲームDOMは含みません -->
+    <p><a href="/index.html">ゲームを開く（index.html）</a></p>
+    <script src="checkRules.js"></script>
+    <script>
+        const consoleDiv = document.getElementById('console');
+        function log(msg) {
+            consoleDiv.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+        
+        try {
+            log('checkRules.js loaded: ' + (typeof checkRules !== 'undefined'));
+            log('validCrimeNames: ' + (typeof validCrimeNames !== 'undefined'));
+            log('getCurrentEra: ' + (typeof getCurrentEra !== 'undefined'));
+            
+            if (typeof getCurrentEra === 'function') {
+                const era = getCurrentEra();
+                log('Current Era: ' + JSON.stringify(era));
+                
+                const year = getCurrentJapaneseYear();
+                log('Current Japanese Year: ' + year);
+            }
+            
+            if (typeof checkRules !== 'undefined') {
+                const testDoc = {
+                    date: '令和7年1月1日',
+                    prosecutor: '高松',
+                    crime: '窃盗',
+                    age: 30
+                };
+                log('Test document valid: ' + checkRules.isDocumentValid(testDoc));
+            }
+            
+        } catch (e) {
+            log('ERROR: ' + e.message);
+            log('Stack: ' + e.stack);
+        }
+    </script>
+    <!-- 注意: このページでは game.js を読み込みません。ゲームは index.html を使用してください。 -->
+</body>
+</html>

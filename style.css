@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'MS Gothic', 'MS Mincho', monospace;
+    background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* ヘッダー */
+#header {
+    background: #333;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#timer, #score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#time, #count {
+    color: #ffeb3b;
+    font-size: 24px;
+}
+
+/* ゲームエリア */
+#game-area {
+    width: 100%;
+    height: calc(100vh - 60px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 机 */
+#desk {
+    width: 90%;
+    max-width: 800px;
+    height: 500px;
+    background: linear-gradient(to bottom, #8b4513 0%, #6b3410 50%, #5a2d0c 100%);
+    border-radius: 20px;
+    margin-top: 50px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* 書類エリア */
+#document-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#document {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    border: 3px solid #333;
+    padding: 25px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+}
+
+.document-header {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #333;
+}
+
+.document-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.value {
+    flex: 1;
+    padding: 5px;
+    background: #fffacd;
+    border: 1px solid #999;
+}
+
+/* ボタンエリア */
+#button-area {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    width: 150px;
+    height: 60px;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.accept {
+    background: #4caf50;
+    color: white;
+}
+
+.accept:hover {
+    background: #45a049;
+}
+
+.reject {
+    background: #f44336;
+    color: white;
+}
+
+.reject:hover {
+    background: #da190b;
+}
+
+/* キャラクターエリア */
+
+/* スタート画面 */
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.start-panel {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    max-width: 600px;
+    text-align: center;
+}
+
+.start-panel h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.start-panel p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.start-panel h3 {
+    font-size: 22px;
+    margin: 20px 0 10px;
+    color: #333;
+    text-align: left;
+}
+
+.start-panel ul {
+    text-align: left;
+    margin-bottom: 30px;
+    padding-left: 40px;
+}
+
+.start-panel li {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #555;
+}
+
+#start-btn, #restart-btn {
+    width: 200px;
+    height: 60px;
+    font-size: 22px;
+    font-weight: bold;
+    background: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#start-btn:hover, #restart-btn:hover {
+    background: #0b7dda;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* ゲームオーバー画面 */
+#game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.result-panel {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    text-align: center;
+    min-width: 400px;
+}
+
+.result-panel h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.result-panel p {
+    font-size: 24px;
+    margin: 15px 0;
+    color: #555;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* アニメーション */
+/* ドキュメントアニメーション */
+@keyframes docEnter {
+    from {
+        transform: translateX(80%) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes docExitLeft {
+    to {
+        transform: translateX(-80%);
+        opacity: 0;
+    }
+}
+
+@keyframes docExitRight {
+    to {
+        transform: translateX(80%);
+        opacity: 0;
+    }
+}
+
+.document-enter {
+    animation: docEnter 0.4s ease-out forwards;
+}
+
+.document-exit-left {
+    animation: docExitLeft 0.35s ease-in forwards;
+}
+
+.document-exit-right {
+    animation: docExitRight 0.35s ease-in forwards;
+}
